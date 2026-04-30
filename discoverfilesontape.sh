@@ -2,10 +2,11 @@ TapeDrive=/dev/nst0
 Index='./LTO Index'
 destDir='../LTO Buffer'
 currentFile=1
+bs=2048k
 TapeStatus=$(mt -f $TapeDrive status | tail -n1)
 while true; do
     echo "Copying $TapeDrive:$currentFile to $destDir/$currentFile"
-    if ! dd if=$TapeDrive of="$destDir/$currentFile" bs=64k 2>/dev/null; then
+    if ! dd if=$TapeDrive of="$destDir/$currentFile" bs=$bs  2>/dev/null; then
         echo "Reached end of data or tape error"
         break
     fi

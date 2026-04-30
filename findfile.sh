@@ -1,3 +1,5 @@
 #!/bin/sh
 read -p "find? " searchFor
-rg -i $searchFor
+cd "LTO Index"
+rg -i $searchFor --type txt *
+cd ..
