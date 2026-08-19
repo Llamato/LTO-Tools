@@ -39,7 +39,7 @@ else
 				FileName=$(echo $File | tr -d '\r' | tr -d '\n')
 				echo "Copying $FileName to $destDir/$FileName"
 				mt -f $TapeDrive asf $(($selectedFile-1))
-				dd of="$destDir/$FileName" if=$TapeDrive bs=$blockSize status=progress conv=sync,noerror
+				dd of="$destDir/$FileName" if=$TapeDrive bs=$blockSize
 			fi
 			currentFile=$((currentFile+1))
 		done

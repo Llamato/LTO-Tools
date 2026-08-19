@@ -9,6 +9,8 @@ echo "7) Enable encryption"
 echo "8) Disable encryption"
 echo "9) Read Barcode"
 echo "10) Write Barcode"
+echo "11) Enable compression"
+echo "12) Disable compression"
 read -p "Action? " action
 
 case $action in
@@ -23,5 +25,7 @@ case $action in
 8) sudo bash "./disableencryption.sh" ;;
 9) sudo bash "./readbarcode.sh" ;;
 10) sudo bash "./writebarcode.sh" ;;
+11) sudo bash "./enablecompression.sh" ;;
+12) sudo bash "./disablecompression.sh" ;;
 
 esac
