@@ -38,7 +38,7 @@ if [[ "$ABORT" == "n" ]]; then
 	touch "$Index/$Mam.txt"
 	echo $FileList | while read File; do
 		echo "Copying $SrcDir/$File to $TapeDrive:$currentFile"
-		dd if="$SrcDir/$File" of="$TapeDrive" bs=2048k status=progress
+		dd if="$SrcDir/$File" | mbuffer -m 32G -P 90 -s $blockSize | dd of="$TapeDrive" bs=2048k status=none
 		currentFile=$((currentFile+1))
 		echo "$File" >> "./$Index/$Mam.txt"
 	done

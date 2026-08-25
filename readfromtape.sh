@@ -28,7 +28,7 @@ if  [[ "$selectedFiles" == "0" ]]; then
 	echo $FileList | while read File; do
 			FileName=$(echo $File | tr -d '\r' | tr -d '\n')
 			echo "Copying $FileName to $destDir/$FileName"
-    		dd of="$destDir/$FileName" if=$TapeDrive bs=$blockSize
+    		dd if="$TapeDrive" bs=$blockSize | mbuffer -m 32G -P 90 -s $blockSize if=$TapeDrive bs=$blockSize | dd of="$destDir/$FileName" bs=$blockSize
 	done
 else
 	selectedFiles=$(echo $selectedFiles | tr " " "\n")
@@ -39,7 +39,7 @@ else
 				FileName=$(echo $File | tr -d '\r' | tr -d '\n')
 				echo "Copying $FileName to $destDir/$FileName"
 				mt -f $TapeDrive asf $(($selectedFile-1))
-				dd of="$destDir/$FileName" if=$TapeDrive bs=$blockSize
+				dd if="$TapeDrive" bs=$blockSize | mbuffer -m 32G -P 90 -s $blockSize if=$TapeDrive bs=$blockSize | dd of="$destDir/$FileName" bs=$blockSize
 			fi
 			currentFile=$((currentFile+1))
 		done
